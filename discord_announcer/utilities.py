@@ -6,6 +6,9 @@ from discord_announcer.selects import get_division_name
 
 UNITS = ["", " Thousand", " Million", " Billion", " Trillion"]
 
+# Discord rejects an embed whose description is longer
+EMBED_DESCRIPTION_LIMIT = 4096
+
 
 def describe_source(config) -> tuple[str, str]:
     """Author line and logo naming the corporation and wallet division a post comes from."""
@@ -47,12 +50,26 @@ def millify(amount) -> str:
     return f"{value:.2f}{UNITS[index]}"
 
 
+def split_lines(lines: list[str]) -> list[str]:
+    """The lines joined into texts that each fit one embed description, cut between lines."""
+    texts = [lines[0]]
+
+    for line in lines[1:]:
+        if len(texts[-1]) + 1 + len(line) > EMBED_DESCRIPTION_LIMIT:
+            texts.append(line)
+        else:
+            texts[-1] += "\n" + line
+
+    return texts
+
+
 def format_sales(sales) -> list:
     """One (station, text) pair per station, stations and item types by name.
 
     A station or item type Corp Tools does not know yet is named by its id.
     Leaving those sales out lost them for good - the window moved on past
-    them all the same.
+    them all the same. For the same reason a station too long for one embed
+    gets several pairs, numbered "(1/2)", rather than a cut text.
     """
     location_ids = {sale.location_id for sale in sales}
     type_ids = {sale.type_id for sale in sales}
@@ -85,6 +102,11 @@ def format_sales(sales) -> list:
         ]
 
         if lines:
-            formatted.append((location_name(location_id), "\n".join(lines)))
+            station = location_name(location_id)
+            texts = split_lines(lines)
+
+            for number, text in enumerate(texts, 1):
+                header = station if len(texts) == 1 else f"{station} ({number}/{len(texts)})"
+                formatted.append((header, text))
 
     return formatted

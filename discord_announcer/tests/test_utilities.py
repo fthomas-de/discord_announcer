@@ -1,6 +1,6 @@
 """What a post says: amounts, grouping and the source line."""
 
-from discord_announcer.utilities import describe_source, format_sales, millify
+from discord_announcer.utilities import EMBED_DESCRIPTION_LIMIT, describe_source, format_sales, millify
 
 from .base import (
     OTHER_STATION_ID,
@@ -72,6 +72,25 @@ class TestFormatSales(DiscordAnnouncerTestCase):
 
         self.assertEqual(station, "Location 1234567890123")
         self.assertTrue(text.startswith("Type 99999 x 10 for"))
+
+    def test_should_split_a_station_too_long_for_one_embed_between_lines(self):
+        """Discord rejects a description over 4096 characters, and the window
+        moves on all the same - the whole post was lost."""
+        type_ids = range(100_000, 100_300)
+        sales = [make_sale(type_id=type_id) for type_id in type_ids]
+
+        pairs = format_sales(sales)
+
+        self.assertGreater(len(pairs), 1)
+        self.assertEqual(
+            [station for station, _ in pairs],
+            [f"{STATION_NAME} ({number}/{len(pairs)})" for number in range(1, len(pairs) + 1)],
+        )
+        self.assertTrue(all(len(text) <= EMBED_DESCRIPTION_LIMIT for _, text in pairs))
+        lines = [line for _, text in pairs for line in text.splitlines()]
+        self.assertEqual(
+            [line.split(" x ")[0] for line in lines], [f"Type {type_id}" for type_id in type_ids]
+        )
 
     def test_should_write_isk_the_way_eve_does(self):
         text = format_sales([make_sale(type_id=TRITANIUM)])[0][1]

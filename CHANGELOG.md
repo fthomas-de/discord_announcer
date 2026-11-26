@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [In Development] - Unreleased
 
+## [0.1.0] - 2026-11-26
+
+### Removed
+
+- The Makefile targets `translations` and `compile_translations`: they
+  listed the example plugin's 13 languages, and the app has no translation
+  catalogue.
+
+### Fixed
+
+- A station whose sales or purchases were too long for one Discord embed
+  (4096 characters) was rejected by Discord and its transactions were lost.
+  It is now split between lines into several posts, numbered "(1/2)",
+  "(2/2)" in the title.
+
 ## [0.0.25] - 2026-10-26
 
 ### Added

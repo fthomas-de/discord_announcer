@@ -2,7 +2,8 @@
 
 Posts the market sales of corporation wallet divisions to Discord, for
 Alliance Auth 5. `README.md` says what the app does; this file says how to work
-on it; `docs/HANDOVER.md` says where the work currently stands.
+on it; `docs/HANDOVER.md` says where the work currently stands;
+`docs/DECISIONS.md` holds the user's lasting decisions (read only when needed).
 
 ## Where things are
 
@@ -64,8 +65,7 @@ is no binary log and there are no dumps.
   said yes - per migration, not once for the session.
 - Alliance Auth's own and corptools' tables are read, never changed. That
   includes `menu_menuitem`: if AA's menu sync breaks, fix the version mismatch
-  between code and schema (see the 2026-09-23 note in the handover), not the
-  table.
+  between code and schema (*Traps*), not the table.
 
 ## Migrations
 
@@ -134,6 +134,18 @@ and compare its checksum.
 
 `tests/` code belongs inside a `TestCase` only - `manage.py shell` writes
 straight into `aa_dev`.
+
+## Traps
+
+- `/dashboard/` failing with `Field 'permission_mode' doesn't have a default
+  value` once the app registers its menu entry: the database was migrated by
+  a newer Alliance Auth than the venv holds, and AA's menu sync hits a NOT
+  NULL column the old model does not know. Compare `django_migrations` with
+  the installed migration files and install the matching AA - never touch
+  the table.
+- The view tests swap the cache for locmem (`ViewTestCase`), so the button
+  cooldown never lands in the dev instance's redis; tests with subtests
+  (`TestCheckTokens`) clear it between them.
 
 ## Shell
 
