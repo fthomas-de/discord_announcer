@@ -11,9 +11,11 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.0.25`, 2026-10-26 (a row can post the purchases of its
-  division instead of the sales; the button is "Post latest transaction").
-- Not deployed yet: none - production runs 0.0.25 (the user, 2026-11-26).
+- Version: `0.1.0`, 2026-11-26 (a station too long for one Discord embed is
+  split into numbered posts; the Makefile's translation targets are gone).
+- Not deployed yet: 0.1.0 - production runs 0.0.25. Prod steps: install the
+  new version, restart AA and the Celery workers; no migration, no
+  `collectstatic`.
 - What the app does today: every row of `AnnouncerConfig` names a
   corporation wallet division, a Discord channel and an interval, and posts
   either the sales or the purchases of that division. One periodic task
@@ -25,16 +27,14 @@ one section), not at session start.
 
 ## Open
 
-- **Uncommitted** (`[In Development]` in the CHANGELOG): a station too long
-  for one embed (4096 characters) is split into numbered posts
-  (`utilities.split_lines`) - not seen in a real Discord yet; the Makefile's
-  translation targets are gone.
+- The split posts (`utilities.split_lines`) are covered by a test only, not
+  seen in a real Discord yet: check the first long post after the deploy.
 
 ## Dev instance
 
 - Repo `~/aa-dev/working/discord_announcer`, remote
   `https://github.com/fthomas-de/discord_announcer.git` (public), branch
-  `main`. Installed editable into `~/aa-dev/venv`.
+  `master`. Installed editable into `~/aa-dev/venv`.
 - Installed (2026-11-26): allianceauth 5.5.0, django-esi 10.0.0, py-cord
   2.8.1; AA-Discordbot is not installed - the suite stands it in, and the
   dev page cannot post.
