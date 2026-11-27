@@ -11,11 +11,12 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.1.0`, 2026-11-26 (a station too long for one Discord embed is
-  split into numbered posts; the Makefile's translation targets are gone).
-- Not deployed yet: 0.1.0 - production runs 0.0.25. Prod steps: install the
-  new version, restart AA and the Celery workers; no migration, no
-  `collectstatic`.
+- Version: `0.1.1`, 2026-11-27 (a signed-in user without the permission gets
+  403 instead of the login redirect; before that, a station too long for one
+  Discord embed is split into numbered posts).
+- Not deployed yet: 0.1.1 (includes 0.1.0) - production runs 0.0.25. Prod
+  steps: install the new version, restart AA and the Celery workers; no
+  migration, no `collectstatic`.
 - What the app does today: every row of `AnnouncerConfig` names a
   corporation wallet division, a Discord channel and an interval, and posts
   either the sales or the purchases of that division. One periodic task
@@ -29,6 +30,7 @@ one section), not at session start.
 
 - The split posts (`utilities.split_lines`) are covered by a test only, not
   seen in a real Discord yet: check the first long post after the deploy.
+- The 403 is covered by tests only, not seen in a browser on the dev page.
 
 ## Dev instance
 
