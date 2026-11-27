@@ -37,6 +37,8 @@ section.
   user's own corporations, superusers only): `basic_access` shows the page
   read only, `manage_configs` together with it allows saving, removing and
   both buttons. No restriction by corporation, on purpose.
+- A logged-in user without the permission gets 403, not the login redirect -
+  in every eos app alike.
 - Both buttons have a 60 second cooldown per user and button.
 - The raw exception text stays in the "reading the wallet failed" message.
 

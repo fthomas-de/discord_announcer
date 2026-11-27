@@ -67,7 +67,16 @@ class TestAccess(ViewTestCase):
             with self.subTest(view=name):
                 response = self.client.post(reverse(f"discord_announcer:{name}"))
 
-                # back to the login, not on to the page
+                # signed in, so 403 rather than a pointless trip to the login
+                self.assertEqual(response.status_code, 403)
+
+    def test_should_send_a_visitor_who_is_not_signed_in_to_the_login(self):
+        self.client.logout()
+
+        for name in ("index", "check_tokens", "send_latest"):
+            with self.subTest(view=name):
+                response = self.client.post(reverse(f"discord_announcer:{name}"))
+
                 self.assertEqual(response.status_code, 302)
                 self.assertTrue(response["Location"].startswith("/account/login/"))
 
@@ -78,7 +87,7 @@ class TestAccess(ViewTestCase):
             with self.subTest(view=name),                     mock.patch("discord_announcer.views.get_corp_transaction_token") as token:
                 response = self.client.post(reverse(f"discord_announcer:{name}"))
 
-                self.assertTrue(response["Location"].startswith("/account/login/"))
+                self.assertEqual(response.status_code, 403)
                 token.assert_not_called()
 
     def test_should_only_take_the_buttons_as_post(self):

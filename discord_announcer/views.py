@@ -38,7 +38,7 @@ BUTTON_COOLDOWN = 60
 
 
 @login_required
-@permission_required("discord_announcer.basic_access")
+@permission_required("discord_announcer.basic_access", raise_exception=True)
 def index(request: WSGIRequest) -> HttpResponse:
     """Manage the announcer configurations (corporation, division, channel,
     interval) that the scheduled task reads; without manage_configs, only show them."""
@@ -124,7 +124,7 @@ def _cooling_down(request: WSGIRequest, button: str) -> bool:
 
 
 @login_required
-@permission_required(["discord_announcer.basic_access", "discord_announcer.manage_configs"])
+@permission_required(["discord_announcer.basic_access", "discord_announcer.manage_configs"], raise_exception=True)
 @require_POST
 def check_tokens(request: WSGIRequest) -> HttpResponse:
     """Read every saved configuration's wallet once, the way the task does, without posting."""
@@ -160,7 +160,7 @@ def check_tokens(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(["discord_announcer.basic_access", "discord_announcer.manage_configs"])
+@permission_required(["discord_announcer.basic_access", "discord_announcer.manage_configs"], raise_exception=True)
 @require_POST
 def send_latest(request: WSGIRequest) -> HttpResponse:
     """Post the newest sale or purchase, as the row says, of every active configuration once;

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [In Development] - Unreleased
 
+## [0.1.1] - 2026-11-27
+
+### Changed
+
+- A signed-in user without the permission for the page or one of its two
+  buttons now gets 403 Forbidden instead of being sent back to the login
+  page, as in the other eos apps. Visitors who are not signed in still go
+  to the login.
+
 ## [0.1.0] - 2026-11-26
 
 ### Removed
